@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaynora Learnings — Learn Python in Tamil</title>
+<meta name="description" content="Zaynora Learnings — a free, self-paced 40-day Python programming course taught in simple Tamil for absolute beginners.">
+<link rel="icon" href="logo.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0A0E17;
+    --bg-elevated:#111827;
+    --surface:#151D2E;
+    --surface-2:#1B2436;
+    --border:rgba(212,169,74,0.16);
+    --border-strong:rgba(212,169,74,0.32);
+    --text:#F2F4F8;
+    --text-muted:#93A0B5;
+    --gold:#D4A94A;
+    --gold-light:#F0D080;
+    --gold-gradient:linear-gradient(135deg,#C89B3C 0%,#F0D080 50%,#C89B3C 100%);
+    --silver:#C7CDD6;
+    --silver-gradient:linear-gradient(135deg,#8E97A3 0%,#E7EAEE 50%,#8E97A3 100%);
+    --shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+    --radius:14px;
+    --track-fill:var(--gold-gradient);
+  }
+  [data-theme="light"]{
+    --bg:#F4F6FA;
+    --bg-elevated:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#EEF1F6;
+    --border:rgba(180,138,40,0.22);
+    --border-strong:rgba(180,138,40,0.4);
+    --text:#12151F;
+    --text-muted:#5B6273;
+    --shadow:0 20px 50px -25px rgba(20,25,40,0.25);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    transition:background .35s ease, color .35s ease;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .container{max-width:1140px; margin:0 auto; padding:0 24px;}
+  section{padding:100px 0;}
+  ::selection{background:var(--gold); color:#0A0E17;}
+
+  .gold-text{
+    background:var(--gold-gradient);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ---------- Scrollbar ---------- */
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--surface-2); border-radius:8px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    transition:background .35s ease, border-color .35s ease;
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; max-width:1140px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand img{height:38px; width:38px; object-fit:contain; border-radius:8px;}
+  .brand-name{font-family:'Poppins',sans-serif; font-weight:700; font-size:17px;}
+  .brand-name span{color:var(--gold);}
+  .nav-links{display:flex; align-items:center; gap:32px; list-style:none;}
+  .nav-links a{
+    font-size:14.5px; font-weight:500; color:var(--text-muted);
+    position:relative; padding:4px 0; transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:1.5px;
+    background:var(--gold-gradient); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-actions{display:flex; align-items:center; gap:14px;}
+  .theme-toggle{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--border-strong); background:var(--surface);
+    color:var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    font-size:16px; transition:transform .2s ease, background .2s ease;
+  }
+  .theme-toggle:hover{transform:rotate(20deg); background:var(--surface-2);}
+  .hamburger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer;}
+  .hamburger span{width:22px; height:2px; background:var(--text); border-radius:2px;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 26px; border-radius:999px; font-weight:600; font-size:14.5px;
+    cursor:pointer; border:none; transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--gold-gradient); color:#181205; background-size:200% 200%;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 30px -10px rgba(212,169,74,0.55); filter:brightness(1.05);}
+  .btn-outline{background:transparent; border:1px solid var(--border-strong); color:var(--text);}
+  .btn-outline:hover{background:var(--surface-2); transform:translateY(-2px);}
+  .btn-sm{padding:9px 18px; font-size:13px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:170px 24px 110px;
+    text-align:center;
+    position:relative;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(212,169,74,0.16), transparent 70%);
+  }
+  .hero-logo-wrap{
+    width:132px; height:132px; margin:0 auto 30px; border-radius:28px;
+    background:var(--surface); border:1px solid var(--border-strong);
+    display:flex; align-items:center; justify-content:center; padding:14px;
+    box-shadow:0 0 60px -10px rgba(212,169,74,0.35);
+    animation:float 5s ease-in-out infinite;
+  }
+  .hero-logo-wrap img{border-radius:14px;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .hero h1{font-size:clamp(2.4rem,5.5vw,3.9rem); font-weight:800; margin-bottom:10px;}
+  .hero .tamil-line{
+    font-family:'Noto Sans Tamil',sans-serif; font-size:19px; font-weight:600;
+    color:var(--gold); margin-bottom:6px; letter-spacing:0.02em;
+  }
+  .hero .subtitle{
+    font-size:clamp(1.05rem,2vw,1.35rem); font-weight:500; color:var(--text-muted); margin-bottom:22px;
+  }
+  .hero p.desc{
+    max-width:600px; margin:0 auto 38px; color:var(--text-muted); font-size:15.5px;
+  }
+  .hero-ctas{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+
+  /* stat strip */
+  .stat-strip{
+    display:flex; justify-content:center; gap:52px; margin-top:64px; flex-wrap:wrap;
+  }
+  .stat-strip div{text-align:center;}
+  .stat-strip .num{font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:600; color:var(--gold);}
+  .stat-strip .label{font-size:12.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; margin-top:2px;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:14px; display:block;
+  }
+  .section-head{max-width:640px; margin:0 auto 56px; text-align:center;}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem); font-weight:700; margin-bottom:14px;}
+  .section-head p{color:var(--text-muted); font-size:15.5px;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--bg-elevated); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  .about-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:34px; box-shadow:var(--shadow);
+  }
+  .about-card .py-badge{
+    display:inline-block; font-family:'JetBrains Mono',monospace; font-size:12px;
+    color:var(--gold); border:1px solid var(--border-strong); border-radius:999px;
+    padding:5px 12px; margin-bottom:16px;
+  }
+  .about ul{list-style:none; display:flex; flex-direction:column; gap:14px;}
+  .about ul li{display:flex; gap:12px; font-size:15px; color:var(--text-muted); align-items:flex-start;}
+  .about ul li .tick{color:var(--gold); font-weight:700;}
+
+  /* ---------- COURSE CARD ---------- */
+  .course-card{
+    max-width:640px; margin:0 auto; background:var(--surface);
+    border:1px solid var(--border-strong); border-radius:20px; padding:44px;
+    text-align:center; box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  .course-card::before{
+    content:''; position:absolute; top:-40%; left:-10%; width:60%; height:180%;
+    background:radial-gradient(circle, rgba(212,169,74,0.14), transparent 70%);
+  }
+  .course-card h3{font-size:1.6rem; margin-bottom:6px; position:relative;}
+  .course-card .tag{
+    display:inline-block; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gold);
+    border:1px solid var(--border-strong); padding:4px 12px; border-radius:999px; margin-bottom:18px; position:relative;
+  }
+  .course-card p{color:var(--text-muted); font-size:14.5px; margin-bottom:26px; position:relative;}
+  .progress-outer{
+    width:100%; height:9px; background:var(--surface-2); border-radius:999px; overflow:hidden;
+    margin-bottom:8px; position:relative;
+  }
+  .progress-inner{height:100%; width:0%; background:var(--track-fill); border-radius:999px; transition:width .5s ease;}
+  .progress-label{font-size:12.5px; color:var(--text-muted); margin-bottom:24px; font-family:'JetBrains Mono',monospace; position:relative;}
+
+  /* ---------- CURRICULUM TIMELINE ---------- */
+  .timeline{position:relative; max-width:780px; margin:0 auto;}
+  .timeline-track{
+    position:absolute; left:29px; top:6px; bottom:6px; width:3px;
+    background:var(--surface-2); border-radius:3px; overflow:hidden;
+  }
+  .timeline-track-fill{
+    width:100%; height:0%; background:var(--gold-gradient); transition:height .6s ease;
+  }
+  .lesson{
+    position:relative; padding-left:76px; padding-bottom:22px;
+  }
+  .lesson:last-child{padding-bottom:0;}
+  .lesson-dot{
+    position:absolute; left:14px; top:8px; width:30px; height:30px; border-radius:50%;
+    background:var(--surface); border:2px solid var(--border-strong);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:var(--text-muted);
+    z-index:2; transition:all .3s ease;
+  }
+  .lesson.done .lesson-dot{background:var(--gold-gradient); color:#181205; border-color:transparent;}
+  .lesson-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:14px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .lesson-card:hover{border-color:var(--border-strong); transform:translateX(4px);}
+  .lesson.done .lesson-card{border-color:var(--border-strong); background:color-mix(in srgb, var(--gold) 6%, var(--surface));}
+  .lesson-info .day-label{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--gold); letter-spacing:0.05em;}
+  .lesson-info h4{font-size:15px; font-weight:600; margin-top:2px;}
+  .lesson-controls{display:flex; align-items:center; gap:12px; flex-shrink:0;}
+  .checkbox{
+    width:24px; height:24px; border-radius:7px; border:1.5px solid var(--border-strong);
+    background:var(--surface-2); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    font-size:13px; color:transparent; transition:all .2s ease; flex-shrink:0;
+  }
+  .checkbox.checked{background:var(--gold-gradient); color:#181205; border-color:transparent;}
+
+  /* ---------- FEATURES / UI strip (why zaynora) ---------- */
+  .why{background:var(--bg-elevated); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .why-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .why-card:hover{transform:translateY(-4px); border-color:var(--border-strong);}
+  .why-card .icon{font-size:26px; margin-bottom:14px;}
+  .why-card h4{font-size:16px; margin-bottom:8px;}
+  .why-card p{font-size:14px; color:var(--text-muted);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:60px 0 30px; background:var(--bg-elevated);}
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:40px;
+    flex-wrap:wrap; padding-bottom:36px; border-bottom:1px solid var(--border); margin-bottom:26px;
+  }
+  .footer-brand .brand-name{font-size:19px;}
+  .footer-brand p{color:var(--text-muted); font-size:14px; margin-top:10px; max-width:280px;}
+  .footer-links{display:flex; gap:64px; flex-wrap:wrap;}
+  .footer-col h5{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:14px;
+  }
+  .footer-col a{
+    display:block; color:var(--text-muted); font-size:14px; margin-bottom:10px; transition:color .2s;
+  }
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    font-size:13px; color:var(--text-muted);
+  }
+
+  /* scroll to top */
+  .to-top{
+    position:fixed; bottom:26px; right:26px; width:46px; height:46px; border-radius:50%;
+    background:var(--gold-gradient); color:#181205; border:none; cursor:pointer; font-size:18px;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px -8px rgba(212,169,74,0.5);
+    opacity:0; pointer-events:none; transform:translateY(10px); transition:all .3s ease; z-index:900;
+  }
+  .to-top.show{opacity:1; pointer-events:auto; transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed; top:66px; left:0; right:0; background:var(--bg); flex-direction:column;
+      padding:24px; border-bottom:1px solid var(--border); gap:20px;
+      transform:translateY(-130%); opacity:0; transition:all .3s ease; pointer-events:none;
+    }
+    .nav-links.open{transform:translateY(0); opacity:1; pointer-events:auto;}
+    .hamburger{display:flex;}
+    .why-grid{grid-template-columns:1fr;}
+    .lesson-card{flex-direction:row; flex-wrap:wrap;}
+    section{padding:70px 0;}
+    .hero{padding-top:140px;}
+    .stat-strip{gap:30px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">
+      <img src="logo.jpg" alt="Zaynora Learnings logo">
+      <div class="brand-name">Zaynora <span>Learnings</span></div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#course">Course</a></li>
+      <li><a href="#curriculum">Curriculum</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">🌙</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-logo-wrap"><img src="logo.jpg" alt="Zaynora Learnings"></div>
+  <div class="tamil-line">பைத்தான் தமிழில் கற்போம்</div>
+  <h1>Zaynora <span class="gold-text">Learnings</span></h1>
+  <p class="subtitle">Learn Python in Tamil</p>
+  <p class="desc">A free, self-paced 40-day Python programming journey — every concept explained in simple, everyday Tamil with practical, hands-on examples built for absolute beginners.</p>
+  <div class="hero-ctas">
+    <a href="#curriculum" class="btn btn-primary">Start Learning →</a>
+    <a href="#about" class="btn btn-outline">Learn More</a>
+  </div>
+  <div class="stat-strip">
+    <div><div class="num">40</div><div class="label">Days</div></div>
+    <div><div class="num" id="statCompleted">0</div><div class="label">Completed</div></div>
+    <div><div class="num">100%</div><div class="label">Learning</div></div>
+    <div><div class="num">தமிழ்</div><div class="label">Language</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">About us</span>
+        <h2>Programming, explained the way your grandmother explains a recipe.</h2>
+        <p style="color:var(--text-muted); font-size:15.5px; margin-top:16px;">
+          Zaynora Learnings helps absolute beginners learn Python programming in Tamil, through simple explanations, everyday analogies and practical, hands-on examples — no jargon, no English-only lectures, no assumptions about prior coding experience.
+        </p>
+      </div>
+      <div class="about-card">
+        <span class="py-badge">$ python3 --version</span>
+        <ul>
+          <li><span class="tick">✔</span> Every lesson taught fully in simple Tamil</li>
+          <li><span class="tick">✔</span> 40 structured days, beginner to intermediate</li>
+          <li><span class="tick">✔</span> Practical examples over theory-heavy slides</li>
+          <li><span class="tick">✔</span> Learn at your own pace — progress saved on your device</li>
+          <li><span class="tick">✔</span> 100% free, no sign-up required</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE -->
+<section id="course">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The course</span>
+      <h2>One course. Forty days. Zero cost.</h2>
+      <p>Everything you need to go from zero to confidently writing Python programs — explained entirely in Tamil.</p>
+    </div>
+    <div class="course-card">
+      <span class="tag">🐍 BEGINNER → INTERMEDIATE</span>
+      <h3>Python Programming (Tamil)</h3>
+      <p>A complete 40-day curriculum covering Python fundamentals, data structures, functions, file handling, object-oriented programming and two mini projects — all in Tamil.</p>
+      <div class="progress-outer"><div class="progress-inner" id="courseProgressBar"></div></div>
+      <div class="progress-label" id="courseProgressLabel">0 / 40 lessons completed</div>
+      <a href="#curriculum" class="btn btn-primary">Start Learning →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section id="curriculum" style="background:var(--bg-elevated); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Curriculum</span>
+      <h2>Your 40-day path</h2>
+      <p>Tap <strong>Learn Now</strong> to watch that day's video lesson on Google Drive. Tick the box once you're done to track your progress.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-track"><div class="timeline-track-fill" id="trackFill"></div></div>
+      <div id="lessonList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why Zaynora</span>
+      <h2>Built to make learning stick</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon">🗣️</div>
+        <h4>Explained in Tamil</h4>
+        <p>No translation gap — concepts are taught natively in Tamil, the way you'd explain it to a friend.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">📶</div>
+        <h4>Learn at your pace</h4>
+        <p>No deadlines, no cohorts. Watch a lesson today or a month from now — it's your journey.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">💾</div>
+        <h4>Progress saved locally</h4>
+        <p>Your completed lessons are remembered on this device automatically — even after you close the tab.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand-name">Zaynora <span class="gold-text">Learnings</span></div>
+        <p>Design. Develop. Deliver. A free Python-in-Tamil learning platform for beginners.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a href="mailto:zaynoralearning@gmail.com.com<">zaynoralearning@gmail.com.com</a>
+          <a href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+        <div class="footer-col">
+          <h5>Follow</h5>
+          <a href="https://youtube.com/@zaynoralearnings" target="_blank" rel="noopener">YouTube Channel</a>
+        </div>
+        <div class="footer-col">
+          <h5>Course</h5>
+          <a href="#curriculum">Curriculum</a>
+          <a href="#about">About Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Zaynora Learnings. All Rights Reserved.</div>
+      <div class="mono" style="opacity:.6;">print("நன்றி!")</div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Scroll to top">↑</button>
+
+<script>
+/* ============================================================
+   EDIT THIS: replace each placeholder with your real Google
+   Drive video link for that day. Keep the day numbers as keys.
+   ============================================================ */
+const videoLinks = {
+  1:  "https://drive.google.com/file/d/DAY1_VIDEO_ID/view",
+  2:  "https://drive.google.com/file/d/DAY2_VIDEO_ID/view",
+  3:  "https://drive.google.com/file/d/DAY3_VIDEO_ID/view",
+  4:  "https://drive.google.com/file/d/DAY4_VIDEO_ID/view",
+  5:  "https://drive.google.com/file/d/DAY5_VIDEO_ID/view",
+  6:  "https://drive.google.com/file/d/DAY6_VIDEO_ID/view",
+  7:  "https://drive.google.com/file/d/DAY7_VIDEO_ID/view",
+  8:  "https://drive.google.com/file/d/DAY8_VIDEO_ID/view",
+  9:  "https://drive.google.com/file/d/DAY9_VIDEO_ID/view",
+  10: "https://drive.google.com/file/d/DAY10_VIDEO_ID/view",
+  11: "https://drive.google.com/file/d/DAY11_VIDEO_ID/view",
+  12: "https://drive.google.com/file/d/DAY12_VIDEO_ID/view",
+  13: "https://drive.google.com/file/d/DAY13_VIDEO_ID/view",
+  14: "https://drive.google.com/file/d/DAY14_VIDEO_ID/view",
+  15: "https://drive.google.com/file/d/DAY15_VIDEO_ID/view",
+  16: "https://drive.google.com/file/d/DAY16_VIDEO_ID/view",
+  17: "https://drive.google.com/file/d/DAY17_VIDEO_ID/view",
+  18: "https://drive.google.com/file/d/DAY18_VIDEO_ID/view",
+  19: "https://drive.google.com/file/d/DAY19_VIDEO_ID/view",
+  20: "https://drive.google.com/file/d/DAY20_VIDEO_ID/view",
+  21: "https://drive.google.com/file/d/DAY21_VIDEO_ID/view",
+  22: "https://drive.google.com/file/d/DAY22_VIDEO_ID/view",
+  23: "https://drive.google.com/file/d/DAY23_VIDEO_ID/view",
+  24: "https://drive.google.com/file/d/DAY24_VIDEO_ID/view",
+  25: "https://drive.google.com/file/d/DAY25_VIDEO_ID/view",
+  26: "https://drive.google.com/file/d/DAY26_VIDEO_ID/view",
+  27: "https://drive.google.com/file/d/DAY27_VIDEO_ID/view",
+  28: "https://drive.google.com/file/d/DAY28_VIDEO_ID/view",
+  29: "https://drive.google.com/file/d/DAY29_VIDEO_ID/view",
+  30: "https://drive.google.com/file/d/DAY30_VIDEO_ID/view",
+  31: "https://drive.google.com/file/d/DAY31_VIDEO_ID/view",
+  32: "https://drive.google.com/file/d/DAY32_VIDEO_ID/view",
+  33: "https://drive.google.com/file/d/DAY33_VIDEO_ID/view",
+  34: "https://drive.google.com/file/d/DAY34_VIDEO_ID/view",
+  35: "https://drive.google.com/file/d/DAY35_VIDEO_ID/view",
+  36: "https://drive.google.com/file/d/DAY36_VIDEO_ID/view",
+  37: "https://drive.google.com/file/d/DAY37_VIDEO_ID/view",
+  38: "https://drive.google.com/file/d/DAY38_VIDEO_ID/view",
+  39: "https://drive.google.com/file/d/DAY39_VIDEO_ID/view",
+  40: "https://drive.google.com/file/d/DAY40_VIDEO_ID/view"
+};
+
+const lessonTitles = {
+  1:  "Introduction to Python & Installation",
+  2:  "Variables and Data Types",
+  3:  "Numbers and Operators",
+  4:  "Strings and String Methods",
+  5:  "Type Casting",
+  6:  "Taking Input and Printing Output",
+  7:  "Conditional Statements (if / else)",
+  8:  "Nested Conditions & elif Ladders",
+  9:  "Loops — while",
+  10: "Loops — for",
+  11: "Loop Control (break, continue, pass)",
+  12: "Lists — Basics",
+  13: "List Methods & Slicing",
+  14: "Tuples",
+  15: "Sets",
+  16: "Dictionaries — Basics",
+  17: "Dictionary Methods",
+  18: "String Formatting (f-strings)",
+  19: "Functions — Basics",
+  20: "Function Arguments & Return Values",
+  21: "Default & Keyword Arguments",
+  22: "Lambda Functions",
+  23: "Recursion",
+  24: "Modules and Packages",
+  25: "File Handling — Reading Files",
+  26: "File Handling — Writing Files",
+  27: "Exception Handling (try / except)",
+  28: "Custom Exceptions",
+  29: "OOP — Classes and Objects",
+  30: "OOP — Constructors (__init__)",
+  31: "OOP — Inheritance",
+  32: "OOP — Polymorphism",
+  33: "OOP — Encapsulation",
+  34: "Working with Dates and Time",
+  35: "Regular Expressions — Basics",
+  36: "List Comprehensions",
+  37: "Working with JSON",
+  38: "Iterators and Generators",
+  39: "Mini Project — To-Do List App",
+  40: "Mini Project — Calculator & Course Review"
+};
+
+const TOTAL_DAYS = 40;
+const STORAGE_KEY = "zaynora_progress";
+
+function getProgress(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  }catch(e){ return {}; }
+}
+function saveProgress(p){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+}
+
+function renderLessons(){
+  const list = document.getElementById("lessonList");
+  const progress = getProgress();
+  let html = "";
+  for(let day = 1; day <= TOTAL_DAYS; day++){
+    const done = !!progress[day];
+    html += `
+      <div class="lesson ${done ? 'done' : ''}" data-day="${day}">
+        <div class="lesson-dot">${done ? '✔' : day}</div>
+        <div class="lesson-card">
+          <div class="lesson-info">
+            <div class="day-label">DAY ${String(day).padStart(2,'0')}</div>
+            <h4>${lessonTitles[day]}</h4>
+          </div>
+          <div class="lesson-controls">
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="${videoLinks[day]}">Learn Now</a>
+            <button class="checkbox ${done ? 'checked' : ''}" data-day="${day}" aria-label="Mark day ${day} complete">✓</button>
+          </div>
+        </div>
+      </div>`;
+  }
+  list.innerHTML = html;
+}
+
+function updateProgressUI(){
+  const progress = getProgress();
+  const completed = Object.values(progress).filter(Boolean).length;
+  const pct = Math.round((completed / TOTAL_DAYS) * 100);
+
+  document.getElementById("courseProgressBar").style.width = pct + "%";
+  document.getElementById("courseProgressLabel").textContent = `${completed} / ${TOTAL_DAYS} lessons completed`;
+  document.getElementById("trackFill").style.height = pct + "%";
+  document.getElementById("statCompleted").textContent = completed;
+}
+
+document.addEventListener("click", (e) => {
+  const box = e.target.closest(".checkbox");
+  if(!box) return;
+  const day = box.dataset.day;
+  const progress = getProgress();
+  progress[day] = !progress[day];
+  saveProgress(progress);
+
+  const lessonEl = box.closest(".lesson");
+  const dot = lessonEl.querySelector(".lesson-dot");
+  if(progress[day]){
+    lessonEl.classList.add("done");
+    box.classList.add("checked");
+    dot.textContent = "✔";
+  }else{
+    lessonEl.classList.remove("done");
+    box.classList.remove("checked");
+    dot.textContent = day;
+  }
+  updateProgressUI();
+});
+
+renderLessons();
+updateProgressUI();
+
+/* ---------- Theme toggle ---------- */
+const themeToggle = document.getElementById("themeToggle");
+const root = document.documentElement;
+const savedTheme = localStorage.getItem("zaynora_theme") || "dark";
+if(savedTheme === "light"){
+  root.setAttribute("data-theme","light");
+  themeToggle.textContent = "☀️";
+}
+themeToggle.addEventListener("click", () => {
+  const isLight = root.getAttribute("data-theme") === "light";
+  if(isLight){
+    root.removeAttribute("data-theme");
+    themeToggle.textContent = "🌙";
+    localStorage.setItem("zaynora_theme","dark");
+  }else{
+    root.setAttribute("data-theme","light");
+    themeToggle.textContent = "☀️";
+    localStorage.setItem("zaynora_theme","light");
+  }
+});
+
+/* ---------- Mobile nav ---------- */
+const hamburger = document.getElementById("hamburger");
+const navLinks = document.getElementById("navLinks");
+hamburger.addEventListener("click", () => navLinks.classList.toggle("open"));
+navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+/* ---------- Scroll to top ---------- */
+const toTop = document.getElementById("toTop");
+window.addEventListener("scroll", () => {
+  toTop.classList.toggle("show", window.scrollY > 500);
+});
+toTop.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+</script>
+</body>
+</html>
